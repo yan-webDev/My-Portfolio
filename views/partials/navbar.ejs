@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg site-nav fixed-top" id="siteNav">
+    <div class="container">
+        <!-- Logo: top-left, links to Home -->
+                <a class="navbar-brand brand" href="/" aria-label="<%= profile.name %> - Home">
+            <img src="/images/logo.png" alt="<%= profile.name %>" class="brand-logo" width="44" height="52">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <!-- Centre: the 4 tabs -->
+            <ul class="navbar-nav nav-center align-items-lg-center gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPath === '/' ? 'active' : '' %>" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= (currentPath.startsWith('/portfolio') || currentPath.startsWith('/project')) ? 'active' : '' %>" href="/portfolio">Portfolio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPath === '/about' ? 'active' : '' %>" href="/about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <%= currentPath === '/contact' ? 'active' : '' %>" href="/contact">Contact</a>
+                </li>
+            </ul>
+
+            <!-- Right: quick links + resume -->
+            <div class="nav-cta ms-lg-auto mt-3 mt-lg-0 d-flex align-items-center gap-2">
+                <a class="nav-icon" href="<%= profile.github %>" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                <a class="nav-icon" href="<%= profile.linkedin %>" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a class="btn btn-ghost btn-sm ms-1" href="<%= profile.resume %>" target="_blank" rel="noopener">
+                    <i class="bi bi-file-earmark-arrow-down"></i> Resume
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>

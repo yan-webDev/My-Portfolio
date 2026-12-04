@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<header class="page-head">
+    <div class="container">
+        <h1 class="display-title">My Work</h1>
+        <p class="lead-text">Web, mobile, design and DevOps projects, all in one place. Pick a tab to filter.</p>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <a href="/portfolio" class="filter-tab <%= cat === 'all' ? 'active' : '' %>" data-filter="all">All <span><%= total %></span></a>
+            <% groups.forEach(g => { %>
+                <a href="/portfolio?cat=<%= g.key %>" class="filter-tab <%= cat === g.key ? 'active' : '' %>" data-filter="<%= g.key %>"><i class="bi <%= g.icon %>"></i> <%= g.label %> <span><%= g.items.length %></span></a>
+            <% }) %>
+        </div>
+    </div>
+</header>
+
+<!-- One grid for every project: cards sit side by side whichever tab is picked -->
+<style>
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; padding-top: 2.5rem; }
+    .proj-grid .proj-section { display: contents; }
+    .proj-grid .proj-section.is-hidden { display: none; }
+    .proj-grid .proj-item > .project-card { height: 100%; }
+    .proj-grid .empty-note { grid-column: 1 / -1; }
+    /* small cards: name + tools only, small text, small round button */
+    .proj-grid .project-thumb { height: 180px; font-size: 2.2rem; }
+    /* a card with a picture: the whole picture fits inside the same-size box, with a soft blurred copy filling the sides */
+    .proj-grid .project-thumb.has-img::before { content: ""; position: absolute; inset: -24px; background: var(--img) center / cover no-repeat; filter: blur(18px) brightness(0.55); }
+    .proj-grid .project-thumb.has-img img { position: relative; object-fit: contain; }
+    .proj-grid .project-thumb .badge-status, .proj-grid .project-thumb .badge-soon { z-index: 2; font-size: 0.62rem; padding: 0.2rem 0.55rem; top: 10px; }
+    .proj-grid .project-thumb .badge-status { left: 10px; }
+    .proj-grid .project-thumb .badge-soon { right: 10px; }
+    .proj-grid .project-body { padding: 1rem 1.15rem 1.15rem; }
+    .proj-grid .project-body h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .proj-grid .chip { font-size: 0.68rem; padding: 0.16rem 0.55rem; }
+    /* "Unlock Me" button: same look as the dark category badge (round, cyan caps) */
+    .proj-grid .card-btn {
+        display: inline-block; margin-top: 0.95rem; padding: 0.35rem 0.95rem; border-radius: 999px;
+        font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--primary); background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(6, 182, 212, 0.3);
+        transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .proj-grid .card-btn:hover, .proj-grid .project-card:hover .card-btn {
+        color: var(--bg); background: var(--primary); border-color: var(--primary); box-shadow: 0 6px 16px rgba(6, 182, 212, 0.3);
+    }
+    .proj-grid .card-btn:hover { transform: translateY(-2px); }
+    @media (max-width: 420px) { .proj-grid { grid-template-columns: 1fr; } }
+</style>
+<div class="container">
+    <div class="proj-grid">
+        <% groups.forEach(g => { %>
+            <section class="proj-section <%= (cat !== 'all' && cat !== g.key) ? 'is-hidden' : '' %>" data-group="<%= g.key %>">
+                <% if (g.items.length) { %>
+                    <% g.items.forEach(p => { %>
+                        <div class="proj-item">
+                            <%- include('partials/projectCard', { p: p }) %>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="empty-note"><%= g.label %> projects are coming soon.</div>
+                <% } %>
+            </section>
+        <% }) %>
+    </div>
+</div>
+
+<div class="pb-5"></div>
+<%- include('partials/footer') %>

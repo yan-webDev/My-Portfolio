@@ -1,0 +1,209 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<% const accents = ['var(--primary)', 'var(--accent-sky)', 'var(--accent-indigo)', 'var(--accent-mint)']; %>
+
+<!-- ================= INTRO ================= -->
+<header class="about-hero">
+    <div class="container">
+        <div class="ab-top">
+            <img class="ab-photo reveal" src="/images/profile.jpg" alt="<%= profile.name %>">
+            <h1 class="ab-quote reveal" data-delay="0.12">&ldquo;I chose IT without knowing what to expect. <span class="gradient-text">Now I don't regret it.&rdquo;</span></h1>
+        </div>
+
+        <div class="ab-qa reveal" data-delay="0.1">
+            <div class="ab-qa-item">
+                <h3>What are you studying?</h3>
+                <p>Diploma in Information Technology (Full Stack major) at Republic Polytechnic. I'm learning how apps are planned, built and put online.</p>
+            </div>
+            <div class="ab-qa-item">
+                <h3>What do you do outside class?</h3>
+                <p>I try new things myself and break them to see how they work. I'm also preparing for online certifications, so I understand how real systems are built and run.</p>
+            </div>
+            <div class="ab-qa-item">
+                <h3>What do you do for fun?</h3>
+                <p>Badminton and table tennis. Both teach me to stay calm under pressure and keep trying after every mistake.</p>
+            </div>
+        </div>
+    </div>
+</header>
+<style>
+    .ab-top { display: flex; align-items: center; gap: 96px; }
+    .ab-photo {
+        width: min(100%, 460px); height: auto; flex: none; display: block;
+        -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 55%, transparent 100%);
+        mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 55%, transparent 100%);
+    }
+    .ab-quote {
+        font-family: var(--font-head); font-weight: 700; margin: 0; max-width: 520px;
+        font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; letter-spacing: -.01em;
+        text-wrap: balance; color: var(--heading);
+    }
+    .ab-qa { display: flex; flex-direction: column; gap: 20px; max-width: 760px; margin-top: 2.5rem; }
+    .ab-qa-item { border-left: 2px solid var(--border); padding-left: 20px; }
+    .ab-qa-item h3 { font-family: var(--font-head); font-size: 1.06rem; font-weight: 700; color: var(--heading); margin: 0 0 2px; }
+    .ab-qa-item p { margin: 0; line-height: 1.7; }
+    @media (max-width: 860px) {
+        .ab-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+        .ab-photo { width: 100%; max-width: 420px; }
+    }
+</style>
+
+<!-- ================= MY UNIVERSE: a cube in the middle, each milestone connected to it ================= -->
+<%
+    const uvPos = {
+        'awards':              { x: 50, y: 12, c: 'var(--accent-sky)' },
+        'certifications':      { x: 15, y: 40, c: 'var(--accent-mint)' },
+        'volunteering':        { x: 85, y: 40, c: 'var(--accent-mint)' },
+        'sports':              { x: 27, y: 84, c: 'var(--accent-sky)' },
+        'competitions-events': { x: 73, y: 84, c: 'var(--accent-indigo)' }
+    };
+    const uvShort = { 'competitions-events': 'Competitions' };
+    const uvNodes = explore.filter(x => uvPos[x.slug]);
+%>
+<section class="uv" id="journey" aria-label="My universe">
+    <div class="uv-inner">
+        <h2 class="uv-title">Milestones</h2>
+        <p class="uv-sub">Click a circle to see more.</p>
+        <div class="uv-stage">
+            <svg class="uv-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <% uvNodes.forEach(x => { %><line x1="50" y1="48" x2="<%= uvPos[x.slug].x %>" y2="<%= uvPos[x.slug].y %>" /><% }) %>
+            </svg>
+            <div class="uv-core" aria-hidden="true"><i class="bi bi-box"></i></div>
+            <p class="uv-tag">Different experiences. One journey.</p>
+            <% uvNodes.forEach((x, i) => { const p = uvPos[x.slug]; %>
+                <a class="uv-node" href="/about/<%= x.slug %>" style="left: <%= p.x %>%; top: <%= p.y %>%; --c: <%= p.c %>; --d: <%= (i * 0.7).toFixed(1) %>s;" aria-label="<%= x.title %>: open details">
+                    <span class="uv-dot"><b></b></span>
+                    <span class="uv-name"><%= uvShort[x.slug] || x.title %></span>
+                </a>
+            <% }) %>
+        </div>
+        <p class="uv-hint">Explore each connection <i class="bi bi-arrow-down"></i></p>
+    </div>
+</section>
+
+<style>
+    .uv { padding: 3rem 0 1rem; }
+    .uv-inner { width: min(860px, 100% - 2rem); margin-inline: auto; text-align: center; }
+    .uv-title { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 0 0 .4rem; text-align: center; }
+    .uv-sub { margin: 0 0 1rem; text-align: center; }
+    .uv-stage { position: relative; height: clamp(440px, 62vw, 560px); border-radius: 22px;
+        background: radial-gradient(ellipse at 50% 48%, rgba(6, 182, 212, .14), transparent 62%); }
+    .uv-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .uv-lines line { stroke: var(--accent-sky); stroke-width: 1.4; stroke-dasharray: 5 6; opacity: .55; vector-effect: non-scaling-stroke; animation: uvDash 3s linear infinite; }
+    @keyframes uvDash { to { stroke-dashoffset: -22; } }
+    .uv-core { position: absolute; left: 50%; top: 48%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; display: grid; place-items: center; font-size: 2.6rem; color: var(--accent-sky);
+        background: var(--surface); border: 2px solid var(--primary); box-shadow: 0 0 0 16px rgba(6, 182, 212, .08), 0 0 60px rgba(6, 182, 212, .35); }
+    .uv-tag { position: absolute; left: 50%; top: 61%; transform: translateX(-50%); margin: 0; width: max-content; max-width: 90%; color: var(--text); }
+    .uv-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: .55rem; text-decoration: none; color: var(--heading); animation: uvFloat 5s ease-in-out infinite; animation-delay: var(--d); }
+    @keyframes uvFloat { 50% { transform: translate(-50%, calc(-50% - 7px)); } }
+    .uv-dot { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--c);
+        box-shadow: 0 0 0 14px color-mix(in srgb, var(--c) 10%, transparent); transition: transform .3s ease, box-shadow .3s ease; }
+    .uv-dot b { width: 20px; height: 20px; border-radius: 50%; background: var(--c); }
+    .uv-name { font-size: 1.08rem; font-weight: 500; }
+    .uv-node:hover .uv-dot, .uv-node:focus-visible .uv-dot { transform: scale(1.12); box-shadow: 0 0 0 18px color-mix(in srgb, var(--c) 18%, transparent), 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
+    .uv-node:focus-visible { outline: 2px solid var(--primary); outline-offset: 8px; border-radius: 16px; }
+    .uv-hint { margin: 1.2rem 0 0; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text); opacity: .8; }
+    .uv-hint i { display: inline-block; margin-left: .3rem; animation: uvBounce 1.4s ease-in-out infinite; }
+    @keyframes uvBounce { 50% { transform: translateY(4px); } }
+    @media (max-width: 600px) {
+        .uv-dot { width: 56px; height: 56px; box-shadow: 0 0 0 9px color-mix(in srgb, var(--c) 10%, transparent); }
+        .uv-dot b { width: 15px; height: 15px; }
+        .uv-name { font-size: .9rem; }
+        .uv-core { width: 76px; height: 76px; margin: -38px 0 0 -38px; font-size: 1.9rem; }
+        .uv-tag { font-size: .85rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .uv-node, .uv-lines line, .uv-hint i { animation: none; } }
+</style>
+
+<!-- ================= PART 2: the cards one by one (slides sideways; stacked on phones) ================= -->
+<!-- ================= SKILLSET + ROADMAP ================= -->
+<section class="sk" id="skills" aria-label="Skillset and roadmap">
+    <div class="container">
+        <div class="sk-block reveal" id="languages">
+            <h2 class="sk-title">My Coding Journey</h2>
+            <p class="sk-lead">The languages I have learned so far, and where I want to go next. Swipe sideways on a small screen.</p>
+            <%
+              const jr = [
+                { n: 'Python', c: 'var(--accent-mint)', s: 'My first language, learned in my first semester. I used it for back-end work only.' },
+                { n: 'HTML and CSS', c: 'var(--accent-sky)', s: 'Where web began for me. I learned to build and style a page that looks good on any screen.' },
+                { n: 'JavaScript', c: 'var(--primary)', s: 'It made my pages come alive. It is now the language I use most, and it works for the web, the server and mobile apps.' },
+                { n: 'Node.js and Express', c: 'var(--accent-mint)', s: 'My back end for the web. I learned how a server works, and how it sends the right data to a page.' },
+                { n: 'React', c: 'var(--accent-sky)', s: 'I learned to build web pages from small reusable parts, with props and state.' },
+                { n: 'UI / UX design', c: 'var(--primary)', s: 'Not a language, but part of my story. I learned to plan how an app looks and feels in Figma, before I write any code.' },
+                { n: 'React Native', c: 'var(--accent-indigo)', s: 'Where I am now. I started with web and I am moving on to mobile, using the same React ideas.' },
+                { n: 'C# and more', c: 'var(--accent-indigo)', next: true, s: 'Next, I want to try C# for game and VR development, and explore other languages too.' }
+              ];
+            %>
+            <div class="jr-scroll">
+                <ol class="jr-road">
+                    <% jr.forEach((x, i) => { %>
+                    <li class="jr-step<%= x.next ? ' is-next' : '' %>" style="--c: <%= x.c %>;">
+                        <span class="jr-tag"><%= x.next ? 'Next' : 'Step ' + (i + 1) %></span>
+                        <h3><%= x.n %></h3>
+                        <p><%= x.s %></p>
+                    </li>
+                    <% }) %>
+                </ol>
+            </div>
+        </div>
+
+        <div class="sk-block reveal">
+            <h2 class="sk-title">My roadmap</h2>
+            <p class="sk-lead">One road for now. The fork at the end is still my choice.</p>
+            <svg class="sk-fork" viewBox="0 0 900 300" role="img" aria-label="A road with Now and Next stops that splits into web apps and mobile apps at the goal">
+                <defs><linearGradient id="skg" x1="0" x2="1"><stop offset="0" stop-color="#06B6D4"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs>
+                <path d="M30 150 H470 C560 150 580 70 680 70 H850" fill="none" stroke="url(#skg)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M470 150 C560 150 580 230 680 230 H850" fill="none" stroke="url(#skg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+                <circle cx="60" cy="150" r="13" fill="#0F172A" stroke="#06B6D4" stroke-width="4"/>
+                <circle cx="260" cy="150" r="13" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/>
+                <circle cx="470" cy="150" r="13" fill="#0F172A" stroke="#818CF8" stroke-width="4"/>
+                <circle cx="850" cy="70" r="11" fill="#818CF8"/><circle cx="850" cy="230" r="11" fill="#2DD4BF"/>
+                <text x="60" y="108" fill="#06B6D4" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">NOW</text>
+                <text x="60" y="196" fill="#cbd5e1" font-size="13" text-anchor="middle">Learning web and</text><text x="60" y="214" fill="#cbd5e1" font-size="13" text-anchor="middle">mobile development</text>
+                <text x="260" y="108" fill="#38BDF8" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">NEXT</text>
+                <text x="260" y="196" fill="#cbd5e1" font-size="13" text-anchor="middle">More projects,</text><text x="260" y="214" fill="#cbd5e1" font-size="13" text-anchor="middle">new languages</text>
+                <text x="470" y="108" fill="#818CF8" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">GOAL</text>
+                <text x="470" y="196" fill="#cbd5e1" font-size="13" text-anchor="middle">Become a developer</text>
+                <text x="850" y="46" fill="#F1F5F9" font-size="15" font-weight="700" text-anchor="end">Web apps</text>
+                <text x="850" y="262" fill="#F1F5F9" font-size="15" font-weight="700" text-anchor="end">Mobile apps</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<style>
+    .sk { padding: 2rem 0 5rem; }
+    .sk-block + .sk-block { margin-top: 4.5rem; }
+    .sk-title { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 0 0 .4rem; text-align: center; }
+    .sk-lead { margin: 0 auto 2rem; max-width: 60ch; text-align: center; }
+    .sk-stack { display: grid; gap: 10px; max-width: 760px; margin-inline: auto; }
+    .sk-layer { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 12px;
+        background: color-mix(in srgb, var(--c) 10%, var(--bg)); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+    .sk-layer > span { font: 700 .75rem 'Inter', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--c); }
+    .sk-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sk-chips b { font-weight: 600; font-size: .9rem; color: var(--heading); padding: .3rem .8rem; border-radius: 8px; background: rgba(15, 23, 42, .7); border: 1px solid var(--border); }
+    .jr-scroll { overflow-x: auto; padding-bottom: 1.1rem; scrollbar-width: thin; scrollbar-color: var(--primary) rgba(148, 163, 184, .25); }
+    .jr-scroll::-webkit-scrollbar { height: 6px; }
+    .jr-scroll::-webkit-scrollbar-track { background: rgba(148, 163, 184, .25); border-radius: 8px; }
+    .jr-scroll::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 8px; }
+    .jr-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    .jr-road { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(155px, 1fr)); min-width: 1280px; position: relative; }
+    .jr-road::before { content: ""; position: absolute; left: 0; width: 87%; top: 12px; height: 3px; border-radius: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--accent-indigo)); opacity: .6; }
+    .jr-road::after { content: ""; position: absolute; right: 0; width: 13%; top: 12px; height: 3px;
+        background: repeating-linear-gradient(90deg, var(--accent-indigo) 0 8px, transparent 8px 16px); opacity: .7; }
+    .jr-step { position: relative; padding: 2.3rem 1rem 0 0; }
+    .jr-step::before { content: ""; position: absolute; left: 0; top: 0; width: 27px; height: 27px; border-radius: 50%; background: #0F172A;
+        border: 3px solid var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 50%, transparent); }
+    .jr-step.is-next::before { border-style: dashed; box-shadow: none; }
+    .jr-tag { font: 700 .68rem 'Inter', sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--c); }
+    .jr-step h3 { font-size: 1.15rem; margin: .25rem 0 .45rem; color: var(--heading); }
+    .jr-step p { font-size: .88rem; line-height: 1.6; margin: 0; }
+    .sk-fork { width: 100%; max-width: 900px; height: auto; display: block; margin-inline: auto; }
+    .sk-fork text { font-family: 'Inter', system-ui, sans-serif; }
+    @media (max-width: 640px) { .sk-layer { grid-template-columns: 1fr; gap: .6rem; } }
+</style>
+
+
+<%- include('partials/footer') %>

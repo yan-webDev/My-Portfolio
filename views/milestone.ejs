@@ -1,0 +1,153 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<header class="about-hero ms-page">
+    <div class="container">
+        <nav class="ms-crumbs reveal" aria-label="Breadcrumb">
+            <a href="/about">About</a><i>›</i><a href="/about#journey">Milestones</a><i>›</i><b><%= milestone.title %></b>
+        </nav>
+
+        <h1 class="ms-title reveal" data-delay="0.08">
+            <span class="ms-ic"><i class="bi <%= milestone.icon %>"></i></span><%= milestone.title %>
+        </h1>
+        <p class="ms-sum reveal" data-delay="0.14"><%= milestone.summary %></p>
+
+        <% if (milestone.layout === 'rows') { %>
+            <!-- photo and text side by side, swapping sides -->
+            <div class="ms-rows">
+                <% milestone.items.forEach((it, i) => { %>
+                    <article class="ms-row<%= i % 2 ? ' flip' : '' %>" style="--d: <%= 0.1 + i * 0.12 %>s;">
+                        <div class="ms-pic">
+                            <% if (it.image) { %>
+                                <img src="<%= it.image %>" alt="<%= it.imageAlt || it.title %>">
+                            <% } else { %>
+                                <div class="ms-ico"><i class="bi <%= it.icon || milestone.icon %>"></i></div>
+                            <% } %>
+                        </div>
+                        <div class="ms-tx">
+                            <% if (it.role) { %><span class="ms-role"><%= it.role %></span><% } %>
+                            <h2><%= it.title %></h2>
+                            <% if (it.text) { %><p><%= it.text %></p><% } %>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <%
+                const groups = milestone.groups ? milestone.groups.filter(g => (g.items && g.items.length) || g.placeholder) : [{ items: milestone.items }];
+                let n = 0;
+            %>
+            <% if (milestone.groups && groups.length > 1) { %>
+                <div class="ms-chips">
+                    <% groups.forEach(g => { %><a class="ms-chip" href="#g-<%= g.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') %>"><%= g.name %><b><%= g.items.length || 'soon' %></b></a><% }) %>
+                </div>
+            <% } %>
+            <% groups.forEach(g => { %>
+                <section class="ms-sec"<% if (g.name) { %> id="g-<%= g.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') %>"<% } %>>
+                    <% if (g.name) { %>
+                        <div class="ms-sh">
+                            <span class="ms-si"><i class="bi <%= g.icon || milestone.icon %>"></i></span>
+                            <div><h2><%= g.name %></h2><% if (g.note) { %><p><%= g.note %></p><% } %></div>
+                        </div>
+                    <% } %>
+                    <% if (g.placeholder && !g.items.length) { %>
+                        <div class="ms-soon"><i class="bi bi-hourglass-split"></i> Coming soon. Certificates will be added here.</div>
+                    <% } %>
+                    <!-- bullets joined by a line -->
+                    <div class="ms-list">
+                        <% g.items.forEach(it => { n++; %>
+                            <article class="ms-item" style="--d: <%= 0.1 + n * 0.1 %>s;">
+                                <span class="ms-dot"></span>
+                                <div class="ms-body">
+                                    <h3>
+                                        <%= it.title %>
+                                        <% if (it.tag) { %><span class="ms-tag"><%= it.tag %></span><% } %>
+                                    </h3>
+                                    <% if (it.meta) { %><span class="ms-meta"><%= it.meta %></span><% } %>
+                                    <% if (it.text) { %><p><%= it.text %></p><% } %>
+                                    <% if (it.file) { %>
+                                        <a class="ms-btn" href="<%= it.file %>" target="_blank" rel="noopener"><%= it.fileLabel || 'View' %> <i class="bi bi-box-arrow-up-right"></i></a>
+                                    <% } %>
+                                </div>
+                            </article>
+                        <% }) %>
+                    </div>
+                    <% if (g.moreLink) { %>
+                        <a class="ms-btn ms-more" href="<%= g.moreLink %>" target="_blank" rel="noopener"><%= g.moreLabel || 'See more' %> <i class="bi bi-box-arrow-up-right"></i></a>
+                    <% } %>
+                </section>
+            <% }) %>
+        <% } %>
+
+        <a class="ms-back" href="/about#journey"><i class="bi bi-arrow-left"></i> Back to milestones</a>
+    </div>
+</header>
+
+<style>
+    .ms-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .9rem; margin-bottom: 1.6rem; color: var(--text); }
+    .ms-crumbs a { color: var(--text); } .ms-crumbs a:hover { color: var(--primary); }
+    .ms-crumbs i { font-style: normal; opacity: .4; }
+    .ms-crumbs b { color: var(--heading); font-weight: 500; }
+    .ms-title { display: flex; align-items: center; gap: 14px; font-family: var(--font-head); font-weight: 700; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0; }
+    .ms-ic { width: 52px; height: 52px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 1.5rem; flex: none; }
+    .ms-sum { max-width: 60ch; margin: 1rem 0 2.4rem; }
+
+    /* ---- rows fade in ---- */
+    .ms-item, .ms-row { opacity: 0; transform: translateY(18px); animation: msIn .7s ease forwards; animation-delay: var(--d, .1s); }
+    @keyframes msIn { to { opacity: 1; transform: none; } }
+
+    /* ---- bullets joined by a line (Awards style) ---- */
+    .ms-list { position: relative; max-width: 760px; }
+    .ms-list::before { content: ""; position: absolute; left: 14px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, var(--primary), var(--accent-indigo)); opacity: .55; }
+    .ms-item { position: relative; display: flex; gap: 22px; padding: 0 0 34px 4px; }
+    .ms-item:last-child { padding-bottom: 0; }
+    .ms-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 5px var(--bg); flex: none; margin: 10px 0 0 6px; position: relative; z-index: 1; transition: transform .25s ease, box-shadow .25s ease; }
+    .ms-body { min-width: 0; transition: transform .25s ease; }
+    .ms-item:hover .ms-body { transform: translateX(6px); }
+    .ms-item:hover .ms-dot { transform: scale(1.35); box-shadow: 0 0 0 5px var(--bg), 0 0 14px rgba(6, 182, 212, .6); }
+    .ms-body h3 { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .ms-tag { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bg); background: var(--primary); padding: 2px 10px; border-radius: 999px; }
+    .ms-meta { display: block; color: var(--text); margin-top: 2px; }
+    .ms-body p { margin: .5rem 0 0; max-width: 62ch; }
+    .ms-btn { display: inline-flex; align-items: center; gap: .5rem; margin-top: .9rem; padding: .45rem 1.1rem; border: 1px solid var(--border); border-radius: 999px; color: var(--heading); font-weight: 500; font-size: .95rem; transition: border-color .25s ease, color .25s ease, transform .25s ease; }
+    .ms-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+
+    /* ---- grouped sections (Certifications) ---- */
+    .ms-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2.4rem; }
+    .ms-chip { display: inline-flex; align-items: center; gap: 8px; padding: .3rem 1rem; border: 1px solid var(--border); border-radius: 999px; color: var(--heading); transition: border-color .25s ease, color .25s ease; }
+    .ms-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .ms-chip b { font-weight: 500; font-size: .75rem; background: var(--primary-soft); color: var(--primary); border-radius: 999px; padding: 0 8px; }
+    .ms-sec { max-width: 760px; margin-bottom: 3rem; scroll-margin-top: 110px; }
+    .ms-sh { display: flex; align-items: center; gap: 14px; margin-bottom: 1.6rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .ms-si { width: 42px; height: 42px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--primary); display: grid; place-items: center; font-size: 1.1rem; flex: none; }
+    .ms-sh h2 { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; margin: 0; }
+    .ms-sh p { margin: 0; font-size: .9rem; }
+    .ms-more { margin-top: 1.6rem; }
+
+    /* ---- photo and text side by side (Volunteering style) ---- */
+    .ms-rows { max-width: 1000px; }
+    .ms-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 28px 0; border-top: 1px solid var(--border); }
+    .ms-row:last-child { border-bottom: 1px solid var(--border); }
+    .ms-row.flip .ms-pic { order: 2; }
+    .ms-soon { display: flex; align-items: center; gap: .6rem; padding: 1rem 1.2rem; border: 1px dashed rgba(148, 163, 184, .35); border-radius: 14px; color: var(--muted, #94A3B8); font-size: .95rem; }
+    .ms-soon i { color: var(--primary); }
+    .ms-pic { border-radius: 16px; overflow: hidden; }
+    .ms-pic img { width: 100%; height: auto; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+    .ms-row:hover .ms-pic img { transform: scale(1.04); }
+    .ms-ico { width: 100%; height: 100%; display: grid; place-items: center; font-size: 4rem; color: var(--primary); border: 1px solid var(--border); border-radius: inherit;
+        background: radial-gradient(circle at 30% 20%, rgba(6, 182, 212, .22), rgba(129, 140, 248, .10) 60%, transparent), var(--surface); }
+    .ms-role { font-family: var(--font-head); font-size: .75rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+    .ms-tx h2 { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; margin: 4px 0 8px; }
+    .ms-tx p { margin: 0; }
+
+    .ms-back { display: inline-flex; align-items: center; gap: .5rem; margin-top: 3rem; color: var(--text); }
+    .ms-back:hover { color: var(--primary); }
+
+    @media (max-width: 700px) {
+        .ms-row { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+        .ms-row.flip .ms-pic { order: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ms-item, .ms-row { animation: none; opacity: 1; transform: none; } }
+</style>
+
+<%- include('partials/footer') %>

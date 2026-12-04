@@ -1,0 +1,18 @@
+<article class="card-x project-card tilt" style="--c: <%= p.accent %>;">
+    <div class="project-thumb<%= p.image ? ' has-img' : '' %>"<% if (p.image) { %> style="--img: url('<%= p.image %>');"<% } %>>
+        <% if (p.image) { %>
+            <img src="<%= p.image %>" alt="<%= p.title %> screenshot">
+        <% } else { %>
+            <i class="bi <%= p.categoryIcon %>"></i>
+        <% } %>
+        <span class="badge-status"><%= p.categoryLabel %></span>
+        <% if (p.placeholder) { %><span class="badge-soon">Coming soon</span><% } %>
+    </div>
+    <div class="project-body">
+        <h3><%= p.title %></h3>
+        <div class="chips">
+            <% p.tags.forEach(t => { %><span class="chip"><%= t %></span><% }) %>
+        </div>
+        <a class="card-btn" href="/project/<%= p.slug %>">Unlock Me</a>
+    </div>
+</article>

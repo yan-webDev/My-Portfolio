@@ -1,0 +1,85 @@
+/* =========================================================
+   LANGUAGES 3D SCROLL SECTION  (public/css/lang3d.css)
+   The page scrolls normally. The section stays pinned while
+   the camera flies through a dark 3D room: a giant title,
+   a rotating object in the middle and floating language panels.
+   ========================================================= */
+.l3 { position: relative; height: 100vh; min-height: 640px; }   /* one screen: it plays by itself, no scrolling needed */
+.l3-stick { position: relative; height: 100%; overflow: hidden; background: radial-gradient(80% 70% at 50% 0%, rgba(6, 182, 212, .12), transparent 70%), #0B1120; }
+
+/* stage light from the top + glowing floor */
+.l3-beam {
+    position: absolute; left: 50%; top: -12%; width: 100vw; height: 100vh; transform: translateX(-50%); pointer-events: none; z-index: 1;
+    background: conic-gradient(from 180deg at 50% 0%, transparent 142deg, rgba(103, 232, 249, .26) 166deg, rgba(129, 140, 248, .2) 180deg, rgba(103, 232, 249, .26) 194deg, transparent 218deg);
+    filter: blur(16px); mix-blend-mode: screen; animation: l3Beam 7s ease-in-out infinite alternate;
+}
+@keyframes l3Beam { from { opacity: .7; transform: translateX(-52%) rotate(-2deg); } to { opacity: 1; transform: translateX(-48%) rotate(2deg); } }
+.l3-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 28%; pointer-events: none; z-index: 1;
+    background: linear-gradient(to top, rgba(6, 182, 212, .22), transparent); }
+
+.l3-stage { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 46%; }
+.l3-world { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+
+/* giant title in the room */
+.l3-title3d {
+    position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; white-space: nowrap; pointer-events: none; will-change: opacity;
+    font: 800 clamp(5rem, 20vw, 17rem)/.9 'DM Sans', sans-serif; letter-spacing: -.02em; text-transform: uppercase;
+}
+.l3-title3d span { background: linear-gradient(180deg, rgba(241, 245, 249, .7), rgba(148, 163, 184, .28)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.l3-title3d span:last-child { background: linear-gradient(180deg, rgba(103, 232, 249, .75), rgba(6, 182, 212, .25)); -webkit-background-clip: text; background-clip: text; }
+
+/* rotating cube */
+.l3-obj { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.l3-glow { position: absolute; left: -12em; top: -12em; width: 24em; height: 24em; border-radius: 50%; font-size: 10px; pointer-events: none;
+    background: radial-gradient(circle, rgba(6, 182, 212, .4), transparent 65%); filter: blur(10px); }
+.l3-cube { --s: 17em; font-size: 10px; position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s); transform-style: preserve-3d; }
+.l3-face {
+    position: absolute; inset: 0; display: grid; place-items: center; border-radius: 1.4em;
+    background: linear-gradient(160deg, rgba(30, 41, 59, .9), rgba(15, 23, 42, .85)); border: 1px solid rgba(103, 232, 249, .5);
+    box-shadow: inset 0 0 3em rgba(6, 182, 212, .25), 0 0 2em rgba(6, 182, 212, .2); backface-visibility: visible;
+}
+.l3-face img { width: 55%; height: 55%; filter: drop-shadow(0 .4em .6em rgba(0, 0, 0, .5)); }
+.f1 { transform: translateZ(calc(var(--s) / 2)); }
+.f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.f3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+/* floating language panels */
+.l3-card { position: absolute; left: 50%; top: 50%; width: min(290px, 74vw); transform-style: preserve-3d; will-change: transform, opacity; }
+.l3-in {
+    display: grid; gap: .6rem; justify-items: start; padding: 1.4rem 1.4rem 1.5rem; border-radius: 20px;
+    background: linear-gradient(160deg, rgba(30, 41, 59, .94), rgba(15, 23, 42, .94));
+    border: 1px solid rgba(148, 163, 184, .24); box-shadow: 0 30px 70px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .07);
+    transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), border-color .3s, box-shadow .3s;
+}
+.l3-card:hover .l3-in { transform: translateY(-10px) scale(1.05); border-color: var(--primary, #06B6D4); box-shadow: 0 36px 80px rgba(0, 0, 0, .6), 0 0 40px rgba(6, 182, 212, .4); }
+.l3-num { font: 700 .78rem 'DM Sans', sans-serif; letter-spacing: .14em; color: var(--primary, #06B6D4); text-transform: uppercase; }
+.l3-logo { width: 88px; height: 88px; display: grid; place-items: center; margin: .3rem 0; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); font-size: 3.4rem; color: var(--primary, #06B6D4); }
+.l3-logo img { width: 100%; height: 100%; }
+.l3-in h3 { margin: 0; font-size: 1.5rem; color: var(--heading, #F1F5F9); }
+.l3-in p { margin: 0; color: var(--text, #94A3B8); font-size: .95rem; }
+.l3-last { width: min(360px, 80vw); }
+.l3-last .l3-in { background: linear-gradient(160deg, rgba(6, 182, 212, .22), rgba(129, 140, 248, .18)), rgba(15, 23, 42, .95); border-color: rgba(6, 182, 212, .55); }
+.l3-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+.l3-chips span { font-size: .75rem; font-weight: 600; color: var(--heading, #F1F5F9); border: 1px solid rgba(148, 163, 184, .3); border-radius: 99px; padding: .2rem .7rem; }
+
+.l3-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 3; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text, #94A3B8); animation: l3Bob 1.8s ease-in-out infinite; }
+@keyframes l3Bob { 50% { transform: translateX(-50%) translateY(6px); } }
+.l3-progress { position: absolute; z-index: 3; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: 8px; height: 3px; background: rgba(148, 163, 184, .18); border-radius: 9px; overflow: hidden; }
+.l3-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--primary, #06B6D4), var(--accent-indigo, #818CF8)); }
+
+/* reduced motion: no flying, just a simple grid of the same cards */
+@media (prefers-reduced-motion: reduce) {
+    .l3 { height: auto; }
+    .l3-stick { position: static; height: auto; padding: 4rem 16px; }
+    .l3-stage, .l3-world { position: static; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; perspective: none; }
+    .l3-card { position: static; transform: none !important; opacity: 1 !important; }
+    .l3-title3d, .l3-obj, .l3-hint, .l3-progress, .l3-beam, .l3-floor { display: none; }
+}
+
+/* dark cover used to fade the loop in and out */
+.l3-veil { position: absolute; inset: 0; z-index: 4; background: #0B1120; opacity: 1; pointer-events: none; }
+/* no 'Scroll' hint or progress bar: the section moves by itself */
+.l3-hint, .l3-progress { display: none; }

@@ -1,0 +1,321 @@
+<%- include('partials/header') %>
+
+<!-- ================= LOADING INTRO (first visit only, can be skipped) ================= -->
+<div class="loader" id="loader" aria-hidden="true">
+    <button type="button" class="loader-skip" id="loaderSkip">[ Skip ]</button>
+    <div class="loader-count"><span id="loaderNum">0</span><small>%</small></div>
+    <div class="loader-brand"><%= profile.initials %> &middot; Portfolio</div>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+</div>
+<noscript><style>.loader{display:none!important}.anim .pop{opacity:1!important}.anim .pj-media{clip-path:none!important}</style></noscript>
+<script>
+    (function () {
+        var d = document.documentElement;
+        d.classList.add('anim');
+        /* the % intro plays whenever you open the site or refresh Home.
+           It is skipped only when you click the Home tab from another page of the site.
+           Add ?intro to the address to force it. */
+        var skip = false;
+        try {
+            var internal = document.referrer && new URL(document.referrer).origin === location.origin;
+            skip = internal && location.search.indexOf('intro') === -1;
+        } catch (e) {}
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true;
+        if (skip) d.classList.add('no-loader', 'go');
+    })();
+</script>
+
+<%- include('partials/navbar') %>
+
+<%
+    const accents = ['var(--primary)', 'var(--accent-sky)', 'var(--accent-indigo)', 'var(--accent-mint)'];
+
+    /* languages shown in the strip + orbit: set profile.tech in data/portfolio.js to change them */
+    const techList = (profile.tech && profile.tech.length)
+        ? profile.tech
+        : ['Python', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'React Native', 'MySQL', 'MongoDB'];
+
+    /* real logo icons (devicon). Any tool not listed here gets a small generic icon instead */
+    const iconMap = {
+        'node.js': 'nodejs', 'node': 'nodejs', 'express': 'express', 'mysql': 'mysql', 'html': 'html5', 'html5': 'html5',
+        'css': 'css3', 'css3': 'css3', 'javascript': 'javascript', 'js': 'javascript', 'bootstrap': 'bootstrap',
+        'git': 'git', 'github': 'github', 'linux': 'linux', 'jenkins': 'jenkins', 'ansible': 'ansible',
+        'kubernetes': 'kubernetes', 'figma': 'figma', 'vs code': 'vscode', 'docker': 'docker', 'python': 'python',
+        'java': 'java', 'mongodb': 'mongodb', 'php': 'php', 'ejs': 'embeddedjs',
+        'react': 'react', 'react native': 'react', 'typescript': 'typescript', 'c#': 'csharp', 'sql': 'mysql'
+    };
+    const icon = (name) => iconMap[String(name).toLowerCase()] || null;
+
+    const list = (locals.featured || []).slice(0, 3);
+    const url = (name) => { const ic = icon(name); return ic ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/' + ic + '/' + ic + '-original.svg' : null; };
+    /* orbit: 3 rings, each language is placed on one ring */
+    /* orbit: development lifecycle chips on 3 rings (edit names/icons freely) */
+    const steps = [
+        { n: 'Plan', i: 'bi-kanban' }, { n: 'Design', i: 'bi-palette' }, { n: 'Code', i: 'bi-code-slash' },
+        { n: 'API', i: 'bi-diagram-3' }, { n: 'Database', i: 'bi-database' }, { n: 'Build', i: 'bi-hammer' },
+        { n: 'Test', i: 'bi-bug' }, { n: 'Deploy', i: 'bi-rocket-takeoff' }, { n: 'Monitor', i: 'bi-activity' }
+    ];
+    const rings = [steps.filter((_, i) => i % 3 === 0), steps.filter((_, i) => i % 3 === 1), steps.filter((_, i) => i % 3 === 2)];
+%>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+    <div class="container">
+        <div class="row align-items-center gy-5 gx-lg-5">
+            <div class="col-lg-7">
+                <h1 class="pop" style="--i:2">Hi, I'm <span class="gradient-text"><%= profile.name %></span></h1>
+                <div class="role-line pop" style="--i:3">
+                    <span id="typed" class="typed" data-roles='<%- JSON.stringify(profile.roles) %>'><%= profile.roles[0] %></span><span class="caret"></span>
+                </div>
+                <p class="subtitle pop" style="--i:4">I'm a full stack developer who builds web applications from the database to the interface. I care about clean, user-friendly design and code that's easy to maintain. Right now I'm growing into mobile development and DevOps.</p>
+                <div class="hero-actions pop" style="--i:5">
+                    <a class="hb" href="/about"><i class="bi bi-person"></i> More About Me <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- 3D scene: lifecycle chips orbit a glowing DevOps loop. Mouse tilts the whole scene. Your photo replaces the loop when profile.photo is set. -->
+            <div class="col-lg-5">
+                <div class="scene pop" style="--i:3" id="scene" aria-label="Development lifecycle, orbiting">
+                    <div class="scene-sway">
+                        <div class="scene-3d" id="scene3d">
+                            <div class="orb">
+                                <% if (profile.photo) { %><img src="<%= profile.photo %>" alt="<%= profile.name %>"><% } else { %>
+                                <svg class="inf" viewBox="0 0 120 60" aria-label="DevOps infinity loop" role="img">
+                                    <defs>
+                                        <linearGradient id="infGrad" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0" stop-color="#06B6D4"/><stop offset=".5" stop-color="#818CF8"/><stop offset="1" stop-color="#2DD4BF"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="base" pathLength="100" d="M60 30 C48 10 12 10 12 30 C12 50 48 50 60 30 C72 10 108 10 108 30 C108 50 72 50 60 30 Z"/>
+                                    <path class="flow" pathLength="100" d="M60 30 C48 10 12 10 12 30 C12 50 48 50 60 30 C72 10 108 10 108 30 C108 50 72 50 60 30 Z"/>
+                                </svg>
+                                <% } %>
+                            </div>
+                            <% rings.forEach((ring, ri) => { %>
+                                <div class="orbit o<%= ri + 1 %>">
+                                    <div class="spin">
+                                        <% ring.forEach((t, k) => { const a = Math.round(k * 360 / ring.length + ri * 40); %>
+                                            <div class="slot" style="--a:<%= a %>deg">
+                                                <div class="ico" style="--a:<%= a %>deg" tabindex="0">
+                                                    <i class="bi <%= t.i %>"></i>
+                                                    <em><%= t.n %></em>
+                                                </div>
+                                            </div>
+                                        <% }) %>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ================= MY STORY (plays by itself when it comes into view) ================= -->
+<section class="st" id="story" aria-label="My story">
+    <div class="container">
+        <span class="st-eyebrow">My story</span>
+        <h2 class="st-head">How I went from clueless <span class="gradient-text">to hooked on IT.</span></h2>
+        <div class="st-steps" id="stSteps">
+            <div class="st-line" id="stLine"><i></i></div>
+            <div class="st-ch"><span class="st-dot"></span><span class="st-num">01</span><h3>I didn't know what to expect.</h3><p>I chose IT without knowing much about it. Everything was new.</p></div>
+            <div class="st-ch"><span class="st-dot"></span><span class="st-num">02</span><h3>Then I got curious.</h3><p>I started trying things on my own, building small apps and breaking them to see how they work.</p></div>
+            <div class="st-ch"><span class="st-dot"></span><span class="st-num">03</span><h3>Now I'm hooked.</h3><p>I build full stack apps, design them in Figma and keep earning certificates. I don't regret my choice.</p></div>
+        </div>
+    </div>
+</section>
+<style>
+    .st { padding: clamp(4rem, 9vw, 7rem) 0; border-block: 1px solid var(--border); }
+    .st-eyebrow { display: block; text-align: center; margin-bottom: 14px; font: 500 .78rem var(--font-head); letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
+    .st-head { text-align: center; max-width: 24ch; margin: 0 auto 3.5rem; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.15; text-wrap: balance; }
+    .st-steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: 1000px; margin: 0 auto; }
+    .st-line { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--border); }
+    .st-line i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--accent-indigo)); transition: width 2.4s ease; }
+    .st-ch { position: relative; padding-top: 40px; opacity: .28; transform: translateY(12px); transition: opacity .8s ease, transform .8s ease; }
+    .st-ch.on { opacity: 1; transform: none; }
+    .st-dot { position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 2px solid rgba(148, 163, 184, .3); display: grid; place-items: center; transition: border-color .5s, box-shadow .5s; }
+    .st-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(148, 163, 184, .3); transition: background .5s; }
+    .st-ch.on .st-dot { border-color: var(--primary); box-shadow: 0 0 16px rgba(6, 182, 212, .6); }
+    .st-ch.on .st-dot::after { background: var(--primary); }
+    .st-num { font: 500 .78rem var(--font-head); letter-spacing: .14em; color: var(--primary); }
+    .st-ch h3 { font-size: 1.5rem; line-height: 1.25; margin: 4px 0 10px; }
+    .st-ch p { margin: 0; max-width: 32ch; }
+    .st-cta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 3.5rem; opacity: 0; transform: translateY(10px); transition: opacity .8s ease, transform .8s ease; }
+    .st-cta.on { opacity: 1; transform: none; }
+    .st-ghost { display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.4rem; border: 1px solid rgba(148, 163, 184, .3); border-radius: 8px; color: var(--heading); font-weight: 600; font-size: 1rem; transition: border-color .25s, color .25s, transform .25s; }
+    .st-ghost:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+    @media (max-width: 760px) {
+        .st-steps { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-left: 44px; }
+        .st-line { left: 11px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+        .st-line i { width: 100%; height: 0; transition: height 2.4s ease; }
+        .st-line.go i { height: 100%; }
+        .st-dot { left: -44px; }
+        .st-ch { padding-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .st-ch, .st-cta { opacity: 1; transform: none; transition: none; } .st-line i { transition: none; width: 100%; } }
+</style>
+<script>
+    (function () {
+        var box = document.getElementById('stSteps'), line = document.getElementById('stLine');
+        if (!box) return;
+        var chs = [].slice.call(box.querySelectorAll('.st-ch')), played = false;
+        function play() {
+            if (played) return; played = true;
+            line.classList.add('go'); line.firstElementChild.style.width = '100%';
+            chs.forEach(function (c, i) { setTimeout(function () { c.classList.add('on'); }, 300 + i * 900); });
+        }
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: .35 }).observe(box); else play();
+    })();
+</script>
+
+<!-- ================= FEATURED PROJECTS (photo left / right alternating) ================= -->
+<section class="section" id="work">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-center text-center gap-3 mb-3 reveal">
+            <div>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-copy mb-0 mx-auto">A selection of things I've designed and built.</p>
+            </div>
+        </div>
+
+        <!-- featured projects: centre project big, the others peek at the sides; one slides in, one slides out -->
+        <div class="cf" id="cf" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+            <div class="cf-stage" id="cfStage">
+                <% list.forEach((p, i) => { %>
+                    <a class="cf-item" href="/project/<%= p.slug %>" data-i="<%= i %>" style="--c: <%= p.accent || accents[i % accents.length] %>;" aria-label="<%= p.title %>">
+                        <% if (p.image) { %><img src="<%= p.image %>" alt="<%= p.title %> screenshot" draggable="false"><% } else { %><span class="cf-ph"><i class="bi <%= p.categoryIcon %>"></i></span><% } %>
+                    </a>
+                <% }) %>
+            </div>
+            <div class="cf-cap" id="cfCap" aria-live="polite">
+                <span class="cf-idx" id="cfIdx"></span>
+                <h3 id="cfTitle"></h3>
+                <p id="cfSub"></p>
+                <a class="cf-link" id="cfLink" href="#">View project <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <button type="button" class="cf-nav prev" id="cfPrev" aria-label="Previous project"><i class="bi bi-chevron-left"></i></button>
+            <button type="button" class="cf-nav next" id="cfNext" aria-label="Next project"><i class="bi bi-chevron-right"></i></button>
+            <div class="cf-dots" id="cfDots">
+                <% list.forEach((p, i) => { %><button type="button" aria-label="Show project <%= i + 1 %>"></button><% }) %>
+            </div>
+        </div>
+        <script type="application/json" id="cfData"><%- JSON.stringify(list.map(p => ({ title: p.title, sub: p.categoryLabel + (p.placeholder ? ' · Coming soon' : ''), url: '/project/' + p.slug }))) %></script>
+        <div class="fp-more"><a class="st-ghost" href="/portfolio">View all projects <i class="bi bi-arrow-right"></i></a></div>
+    </div>
+</section>
+
+<!-- ================= TRANSITION: a small glowing line that draws itself between projects and contact ================= -->
+<div class="divider" id="divider" aria-hidden="true">
+    <span class="divider-line l"></span><i>&#10022;</i><span class="divider-line r"></span>
+</div>
+
+<!-- ================= CONTACT / CTA ================= -->
+<section class="section" id="cta">
+    <div class="container reveal">
+        <div class="cta2" id="cta2">
+            <div class="cta2-bg" aria-hidden="true">
+                <div class="cta2-marquee"><span>Let's work together &#10022; Let's work together &#10022; Let's work together &#10022; Let's work together &#10022; </span><span>Let's work together &#10022; Let's work together &#10022; Let's work together &#10022; Let's work together &#10022; </span></div>
+            </div>
+            <div class="cta2-in">
+                <h2>Let's build something <span class="gradient-flow">together.</span></h2>
+                <p>Have a project or a role in mind? Send a message and I'll reply as soon as I can.</p>
+                <div class="cta2-actions">
+                    <a href="/contact" class="hb"><i class="bi bi-envelope"></i> Contact Me <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .cf { --sh: clamp(180px, 27vw, 285px); position: relative; max-width: 880px; margin: 0 auto; }
+    .cf-stage { position: relative; height: var(--sh); overflow: hidden; border-radius: 22px; background: radial-gradient(ellipse at 50% 40%, rgba(6, 182, 212, .10), transparent 70%); }
+    .cf-item { position: absolute; left: 50%; top: 50%; height: calc(100% - 28px); width: auto; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: #0B1120; border: 1px solid var(--border);
+        transform: translate(-50%, -50%) scale(.4); opacity: 0; z-index: 0; pointer-events: none; cursor: pointer; display: block; -webkit-user-drag: none;
+        transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .5s ease, filter .5s ease, box-shadow .5s ease; }
+    .cf-item img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .cf-ph { width: 100%; height: 100%; display: grid; place-items: center; font-size: 4rem; color: var(--c); background: linear-gradient(135deg, rgba(6, 182, 212, .18), rgba(129, 140, 248, .18)), #0B1120; }
+    .cf-item.is-0 { transform: translate(-50%, -50%) scale(1); opacity: 1; z-index: 3; pointer-events: auto; box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 40px color-mix(in srgb, var(--c) 25%, transparent); }
+    .cf-item.is-l { transform: translate(-50%, -50%) translateX(-62%) scale(.58); opacity: .85; z-index: 2; pointer-events: auto; filter: brightness(.7); }
+    .cf-item.is-r { transform: translate(-50%, -50%) translateX(62%) scale(.58); opacity: .85; z-index: 2; pointer-events: auto; filter: brightness(.7); }
+    .cf-item.is-l:hover, .cf-item.is-r:hover { filter: brightness(1); }
+    .cf-cap { text-align: center; padding: .8rem 1rem 0; min-height: 6.4rem; transition: opacity .25s ease, transform .25s ease; }
+    .cf-cap.swap { opacity: 0; transform: translateY(8px); }
+    .cf-idx { display: block; font: 500 .85rem var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--primary); margin-bottom: .3rem; }
+    .cf-cap h3 { margin: 0; font-size: clamp(1.4rem, 2.8vw, 1.9rem); line-height: 1.15; }
+    .cf-cap p { margin: .2rem 0 .4rem; }
+    .cf-link { font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; }
+    .cf-link i { transition: transform .25s ease; } .cf-link:hover i { transform: translateX(5px); }
+    .cf-nav { position: absolute; top: calc(var(--sh) / 2); transform: translateY(-50%); z-index: 5; width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, .45); background: rgba(8, 13, 24, .75); color: var(--heading); display: grid; place-items: center; cursor: pointer; transition: border-color .25s, color .25s, background .25s; }
+    .cf-nav:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .cf-nav.prev { left: -66px; } .cf-nav.next { right: -66px; }
+    @media (max-width: 1040px) { .cf-nav.prev { left: 8px; } .cf-nav.next { right: 8px; } }
+    .cf-dots { display: flex; justify-content: center; gap: 12px; margin-top: .5rem; }
+    .cf-dots button { all: unset; cursor: pointer; width: 12px; height: 12px; border-radius: 50%; background: rgba(148, 163, 184, .4); transition: width .3s ease, background .3s ease, border-radius .3s ease; }
+    .cf-dots button.on { width: 40px; border-radius: 8px; background: var(--primary); }
+    .cf-dots button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .fp-more { display: flex; justify-content: center; margin-top: 1rem; }
+    #work { padding-top: 3rem; padding-bottom: 3rem; }
+    @media (max-width: 700px) {
+        .cf-item { width: 78%; }
+        .cf-item.is-l { transform: translate(-50%, -50%) translateX(-72%) scale(.5); }
+        .cf-item.is-r { transform: translate(-50%, -50%) translateX(72%) scale(.5); }
+        .cf-cap { padding: 1rem .5rem 0; min-height: 8rem; }
+        .cf-nav { width: 40px; height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cf-item, .cf-cap { transition: none; } }
+</style>
+<style>
+    .card-btn { display: inline-block; margin-top: 0.5rem; padding: 0.35rem 0.95rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: var(--primary); background: rgba(15,23,42,.8); border: 1px solid rgba(6,182,212,.3); transition: background .2s ease, color .2s ease; }
+    .pj .badge-status.static { position: static; display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); background: rgba(15,23,42,.8); border: 1px solid rgba(6,182,212,.3); }
+    /* show the whole picture, never cropped */
+    .pj .pj-media { aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; display: block; }
+    .pj .pj-media img { position: static !important; display: block; width: 100% !important; height: auto !important; object-fit: contain !important; transform: none; }
+    .card-btn:hover { background: var(--primary); color: var(--bg); }
+</style>
+<script>
+    (function () {
+        var stage = document.getElementById('cfStage'); if (!stage) return;
+        var items = [].slice.call(stage.querySelectorAll('.cf-item')), n = items.length;
+        var data = JSON.parse(document.getElementById('cfData').textContent);
+        var cap = document.getElementById('cfCap'), idx = document.getElementById('cfIdx'), title = document.getElementById('cfTitle'), sub = document.getElementById('cfSub'), link = document.getElementById('cfLink');
+        var dots = [].slice.call(document.querySelectorAll('#cfDots button')), root = document.getElementById('cf');
+        var cur = 0, timer = null, MS = 5500, hover = false, sx = null, first = true;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function pad(x) { return (x < 10 ? '0' : '') + x; }
+        function go(i) {
+            cur = (i + n) % n;
+            var half = Math.floor(n / 2);
+            items.forEach(function (it, k) {
+                var d = ((k - cur + n + half) % n) - half;
+                it.className = 'cf-item' + (d === 0 ? ' is-0' : d === -1 ? ' is-l' : d === 1 ? ' is-r' : '');
+                it.setAttribute('tabindex', d === 0 ? '0' : '-1');
+            });
+            dots.forEach(function (b, k) { b.classList.toggle('on', k === cur); });
+            function fill() { idx.textContent = 'Project ' + pad(cur + 1) + ' / ' + pad(n); title.textContent = data[cur].title; sub.textContent = data[cur].sub; link.href = data[cur].url; cap.classList.remove('swap'); }
+            if (first || reduce) { fill(); first = false; } else { cap.classList.add('swap'); setTimeout(fill, 220); }
+            schedule();
+        }
+        function schedule() { clearTimeout(timer); if (reduce || hover || n < 2) return; timer = setTimeout(function () { go(cur + 1); }, MS); }
+        items.forEach(function (it, k) {
+            it.addEventListener('click', function (e) { if (!it.classList.contains('is-0')) { e.preventDefault(); go(k); } });
+        });
+        document.getElementById('cfPrev').addEventListener('click', function () { go(cur - 1); });
+        document.getElementById('cfNext').addEventListener('click', function () { go(cur + 1); });
+        dots.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+        root.addEventListener('mouseenter', function () { hover = true; schedule(); });
+        root.addEventListener('mouseleave', function () { hover = false; schedule(); });
+        root.addEventListener('focusin', function () { hover = true; schedule(); });
+        root.addEventListener('focusout', function () { hover = false; schedule(); });
+        root.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+        stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; }, { passive: true });
+        go(0);
+    })();
+</script>
+<script src="/js/home.js" defer></script>
+<link href="/css/home.css" rel="stylesheet">
+
+<%- include('partials/footer') %>

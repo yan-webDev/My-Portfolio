@@ -1,0 +1,98 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- ================= CONTACT ================= -->
+<header class="page-head">
+    <div class="container">
+        <div class="reveal">
+            <span class="eyebrow"><i class="bi bi-envelope"></i> Contact</span>
+            <h1 class="display-title mt-3">Let's <span class="gradient-text">connect</span></h1>
+            <p class="lead-text">Have a project, an idea or a question? Choose how you want to reach me and I will reply as soon as I can.</p>
+        </div>
+    </div>
+</header>
+
+<section class="section pt-4">
+    <div class="container">
+        <div class="ct reveal">
+
+            <!-- Left: the form (open fields, no card) -->
+            <div class="ct-form">
+                <h2 class="ct-title">Reach out to me!</h2>
+                <p class="ct-sub">Got a question, an idea for a project, or just want to say hi? Write to me here and I will reply to the email you give:</p>
+                <% if (success && success.length) { %>
+                    <div class="alert-x alert-ok" role="status"><i class="bi bi-check-circle-fill"></i><span><%= success[0] %></span></div>
+                <% } %>
+                <% if (error && error.length) { %>
+                    <div class="alert-x alert-bad" role="alert"><i class="bi bi-exclamation-triangle-fill"></i><span><%= error[0] %></span></div>
+                <% } %>
+
+                <form id="contactForm" action="/contact" method="POST" novalidate>
+                    <input class="ct-field" type="text" id="name" name="name" maxlength="80" placeholder="Full name" aria-label="Full name" value="<%= form.name || '' %>" required>
+                    <input class="ct-field" type="email" id="email" name="email" placeholder="Email" aria-label="Email" value="<%= form.email || '' %>" required>
+                    <textarea class="ct-field" id="message" name="message" rows="3" maxlength="3000" placeholder="Message" aria-label="Message" required><%= form.message || '' %></textarea>
+
+                    <!-- hidden trap for spam bots: leave empty -->
+                    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+                    <button type="submit" class="btn-glow" id="sendBtn"><i class="bi bi-send"></i> Send Message</button>
+                </form>
+            </div>
+
+            <!-- Right: my details -->
+            <div class="ct-info">
+                <h2 class="ct-title">Contact details</h2>
+                <p class="ct-sub">Prefer to use your own email app? You can reach me directly:</p>
+                <h3>Email</h3>
+                <p><a href="mailto:<%= profile.email %>"><%= profile.email %></a></p>
+                <h3>Based in</h3>
+                <p><%= profile.location %></p>
+                <h3>Availability</h3>
+                <p><span class="dot-live"></span> <%= profile.availability %></p>
+                <h2 class="ct-title ct-more">Other ways to connect</h2>
+                <a class="ct-way" href="<%= profile.github %>" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i>
+                    <span><strong>GitHub</strong>Browse the code behind my projects.</span>
+                </a>
+                <a class="ct-way" href="<%= profile.linkedin %>" target="_blank" rel="noopener">
+                    <i class="bi bi-linkedin"></i>
+                    <span><strong>LinkedIn</strong>Connect with me and follow my learning journey.</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .ct { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 5rem; align-items: start; max-width: 1000px; margin-inline: auto; }
+    .ct-title { font-size: 1.7rem; font-weight: 400; margin: 0 0 .6rem; }
+    .ct-sub { margin: 0 0 1.8rem; max-width: 46ch; font-size: .95rem; }
+    .ct-form form { display: grid; gap: 1.8rem; }
+    .ct-field { width: 100%; font: 1.05rem 'Inter', sans-serif; color: var(--heading); background: transparent !important; border: 0 !important; border-bottom: 2px solid var(--primary) !important;
+        border-radius: 0 !important; box-shadow: none !important; padding: .9rem 0 .7rem; outline: none; resize: none; }
+    .ct-field::placeholder { color: rgba(148, 163, 184, .85); }
+    .ct-field:focus { border-bottom-color: var(--accent-sky) !important; }
+    .ct-form .btn-glow { justify-self: start; }
+    .ct-info h3 { font-size: 1rem; margin: 0 0 .2rem; color: var(--heading); }
+    .ct-info p { font-size: .95rem; margin: 0 0 1.4rem; }
+    .ct-info p a { color: inherit; } .ct-info p a:hover { color: var(--primary); }
+    .ct-more { margin-top: 2.6rem; font-size: 1.4rem; }
+    .ct-way { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.2rem; color: inherit; }
+    .ct-way i { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.25rem; color: var(--text); border: 1px solid var(--border); transition: all .25s ease; }
+    .ct-way { font-size: .95rem; }
+    .ct-way strong { display: block; color: var(--heading); font-size: 1rem; }
+    .ct-way:hover i { color: var(--bg); background: var(--primary); border-color: var(--primary); box-shadow: 0 10px 22px rgba(6, 182, 212, .35); }
+    .ct-way:hover strong { color: var(--primary); }
+    @media (max-width: 820px) { .ct { grid-template-columns: 1fr; gap: 3rem; } }
+</style>
+
+<script>
+    // stop double clicks while the email is being sent
+    document.getElementById('contactForm').addEventListener('submit', function () {
+        var b = document.getElementById('sendBtn');
+        b.disabled = true;
+        b.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
+    });
+</script>
+
+<%- include('partials/footer') %>

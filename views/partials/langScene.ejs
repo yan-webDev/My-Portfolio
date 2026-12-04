@@ -1,0 +1,65 @@
+<%
+    /* one short line under each language: change the wording any time */
+    const l3Notes = {
+        'Python': 'Scripting and backend logic',
+        'JavaScript': 'Makes pages interactive',
+        'HTML': 'Structure of every page',
+        'CSS': 'Style, layout and motion',
+        'Bootstrap': 'Fast, responsive interfaces',
+        'React Native': 'Mobile apps',
+        'MySQL': 'Relational databases',
+        'MongoDB': 'NoSQL databases'
+    };
+    const l3Items = techList.map(t => ({ name: t, note: l3Notes[t] || '', src: url(t) }));
+    const l3Learning = ['Jenkins', 'Ansible', 'Kubernetes', 'Linux'];
+    const l3Faces = l3Items.filter(it => it.src).slice(0, 6);
+%>
+<link href="/css/lang3d.css" rel="stylesheet">
+
+<!-- ================= LANGUAGES: fly through a 3D space (delete this whole include line in index.ejs to go back) ================= -->
+<section class="l3" id="languages" aria-label="Languages I have learned">
+    <div class="l3-stick">
+        <div class="l3-beam" aria-hidden="true"></div>
+        <div class="l3-floor" aria-hidden="true"></div>
+        <div class="l3-stage">
+            <div class="l3-world" id="l3World">
+
+                <!-- giant title that sits inside the 3D space -->
+                <div class="l3-title3d" id="l3Title" aria-hidden="true"><span>Languages</span><span>I've learned.</span></div>
+
+                <!-- the rotating object in the middle -->
+                <div class="l3-obj" id="l3Obj" aria-hidden="true">
+                    <div class="l3-glow"></div>
+                    <div class="l3-cube">
+                        <% l3Faces.forEach((f, k) => { %><div class="l3-face f<%= k + 1 %>"><img src="<%= f.src %>" alt="" width="64" height="64"></div><% }) %>
+                    </div>
+                </div>
+
+                <!-- one floating panel per language -->
+                <% l3Items.forEach((it, i) => { %>
+                    <article class="l3-card" data-i="<%= i %>">
+                        <div class="l3-in">
+                            <span class="l3-num"><%= String(i + 1).padStart(2, '0') %> / <%= String(l3Items.length).padStart(2, '0') %></span>
+                            <div class="l3-logo">
+                                <% if (it.src) { %><img src="<%= it.src %>" alt="" width="88" height="88" loading="lazy"><% } else { %><i class="bi bi-braces"></i><% } %>
+                            </div>
+                            <h3><%= it.name %></h3>
+                            <p><%= it.note %></p>
+                        </div>
+                    </article>
+                <% }) %>
+                <article class="l3-card l3-last" data-i="<%= l3Items.length %>">
+                    <div class="l3-in">
+                        <span class="l3-num">Next</span>
+                        <h3>Still learning DevOps</h3>
+                        <p>Automating how apps are tested and shipped.</p>
+                        <div class="l3-chips"><% l3Learning.forEach(t => { %><span><%= t %></span><% }) %></div>
+                    </div>
+                </article>
+            </div>
+        </div>
+        <div class="l3-hint" aria-hidden="true">Scroll <i class="bi bi-arrow-down"></i></div>
+        <div class="l3-progress" aria-hidden="true"><i id="l3Bar"></i></div>
+    </div>
+</section>
+<script src="/js/lang3d.js" defer></script>
