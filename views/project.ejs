@@ -72,6 +72,11 @@
     .dg-title small { font-weight: 500; color: var(--muted, #94A3B8); margin-left: .5rem; font-size: .8rem; }
     .dg-arrow { transition: transform .3s; color: var(--muted, #94A3B8); }
     .dg[open] .dg-arrow { transform: rotate(180deg); }
+    /* mobile apps: each screenshot sits inside a phone-shaped frame */
+    .shot-phone a { padding: 8px; border-radius: 38px; background: #0B1120; border: 2px solid rgba(148, 163, 184, .35); position: relative; }
+    .shot-phone a::before { content: ""; position: absolute; top: 15px; left: 50%; transform: translateX(-50%); width: 64px; height: 5px; border-radius: 4px; background: rgba(148, 163, 184, .35); z-index: 2; }
+    .shot.shot-phone img { aspect-ratio: auto; height: auto; object-fit: fill; border-radius: 30px; background: none; }
+    .shot.shot-phone { align-self: flex-start; }
     .shot-plain a { border: 0; border-radius: 6px; box-shadow: none; background: none; }
     .shot-plain a:hover { transform: none; box-shadow: none; opacity: .92; }
     .shot-plain img { aspect-ratio: auto !important; background: none !important; border-radius: 6px; }
@@ -270,10 +275,11 @@
                     <h2 class="block-title"><i class="bi bi-play-circle"></i> Demo</h2>
 
                     <% if (filled(d.screenshots)) { %>
-                        <div class="row g-3 mb-4">
+                        <% const phoneShots = project.category === 'mobile'; %>
+                        <div class="row <%= phoneShots ? 'g-4' : 'g-3' %> mb-4">
                             <% d.screenshots.forEach((s, i) => { %>
-                                <div class="col-sm-6 col-lg-4">
-                                    <figure class="shot">
+                                <div class="<%= phoneShots ? 'col-6 col-lg-3' : 'col-sm-6 col-lg-4' %>">
+                                    <figure class="shot<%= phoneShots ? ' shot-phone' : '' %>">
                                         <a href="<%= s.image %>" target="_blank" rel="noopener" aria-label="Open <%= s.caption || 'screenshot' %> full size">
                                             <img src="<%= s.image %>" alt="<%= s.caption || project.title + ' screenshot' %>" loading="lazy">
                                         </a>
@@ -296,7 +302,7 @@
                             </div>
                             <% if (v.text) { %><p class="video-desc"><%= v.text %></p><% } %>
                         <% }) %>
-                    <% } else if (project.placeholder) { %>
+                    <% } else if (project.placeholder || !d.liveUrl) { %>
                         <div class="video-box video-empty"><i class="bi bi-camera-video"></i><span>Demo video coming soon</span></div>
                     <% } %>
 

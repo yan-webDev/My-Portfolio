@@ -533,15 +533,76 @@ const projects = [
         detail: phDetail.devops
     },
     {
-        slug: 'mobile-2',
-        title: 'Mobile Project Two',
+        slug: 'livewell',
+        title: 'Livewell',
         category: 'mobile',
-        course: 'PLACEHOLDER',
-        summary: 'PLACEHOLDER - a mobile app project, not added yet.',
-        tags: ['Mobile'],
-        image: null,
-        placeholder: true,
-        detail: phDetail.mobile
+        course: 'C346 CA1',
+        summary: 'A weekly work-life balance tracker that helps busy working adults compare the hours they spend on work, wellbeing and rest against their own targets.',
+        tags: ['React Native', 'Expo', 'JavaScript', 'AsyncStorage', 'React Navigation'],
+        image: '/images/livewell-cover.jpg',
+        placeholder: false,
+        detail: {
+            overview: 'Livewell is a mobile app for tracking work-life balance one week at a time. Many working adults do not know where their weekly hours go, or whether their routine is improving. Users add activities under Work commitments, Personal wellbeing and Rest and sleep, and set a goal to reduce, increase or maintain each one. During the week, they log the hours they spend, and the app shows their progress against each target. After seven days, the user ends the week to see final results, compare them with the previous week, and plan the next week. All data is saved on the phone, so progress is kept between sessions.',
+            audience: [
+                { icon: 'bi-person-workspace', title: 'Busy working adults', text: 'Working adults in Singapore who want to balance work, personal wellbeing and rest.' }
+            ],
+            tech: [
+                { icon: 'bi-phone',             name: 'React Native',            use: 'Building the app\'s screens and components.' },
+                { icon: 'bi-lightning-charge',  name: 'Expo',                    use: 'Running, testing and configuring the app.' },
+                { icon: 'bi-filetype-js',       name: 'JavaScript',              use: 'App logic, validation and calculations.' },
+                { icon: 'bi-signpost-split',    name: 'React Navigation',        use: 'Moving between the Home, Add, Edit and Summary screens with a native stack.' },
+                { icon: 'bi-device-hdd',        name: 'AsyncStorage',            use: 'Saving activities, the current week and past week results on the phone.' },
+                { icon: 'bi-emoji-smile',       name: 'Expo Vector Icons',       use: 'The logo, the navigation bar, the activity icons and the lock icons (Ionicons).' },
+                { icon: 'bi-menu-button-wide',  name: 'React Native Picker',     use: 'Choosing an activity\'s category.' },
+                { icon: 'bi-phone-landscape',   name: 'Safe Area Context',       use: 'Keeping the floating navigation bar above the phone\'s bottom edge.' },
+                { icon: 'bi-hourglass-split',   name: 'Expo Splash Screen',      use: 'A custom splash screen with the app logo.' },
+                { icon: 'bi-tools',             name: 'WebStorm, Android Studio emulator and Expo Go', use: 'Writing and testing the app.' },
+                { icon: 'bi-github',            name: 'GitHub',                  use: 'Version control and submission.' }
+            ],
+            features: [
+                { icon: 'bi-bar-chart-line',   title: 'Weekly activity tracking', text: 'Users log the hours spent on each activity, grouped into three categories.' },
+                { icon: 'bi-bullseye',         title: 'Goal types',               text: 'Each activity can be set to Reduce, Increase or Maintain, with its own weekly target.' },
+                { icon: 'bi-funnel',           title: 'Progress filter',          text: 'Users can filter activities by All, Needs attention or On track.' },
+                { icon: 'bi-shield-check',     title: 'Input validation',         text: 'The app checks for missing fields, invalid numbers, duplicate names, goals that do not make sense, and weekly totals over 168 hours.' },
+                { icon: 'bi-lock',             title: 'Week lock',                text: 'During a week, targets cannot be changed and activities cannot be deleted, so results stay honest.' },
+                { icon: 'bi-calendar-check',   title: 'Seven-day week cycle',     text: 'A week can only be ended after seven days, then its results are frozen and saved.' },
+                { icon: 'bi-graph-up-arrow',   title: 'Weekly review and comparison', text: 'Users see goals met, each activity\'s result, and a comparison with the previous week.' },
+                { icon: 'bi-grid',             title: 'Icon picker and saved data', text: 'Users choose an icon for each activity, and everything is saved on the phone.' }
+            ],
+            screenshots: [
+                { image: '/images/livewell-home.jpg',    caption: 'Home: weekly activities with progress, the week status card and filters' },
+                { image: '/images/livewell-add.jpg',     caption: 'Add activity: name, icon, category, goal type, usual hours and target' },
+                { image: '/images/livewell-summary.jpg', caption: 'Summary: targets reached, limits kept, and hours recorded vs planned' },
+                { image: '/images/livewell-edit.jpg',    caption: 'Edit activity: during a week only hours, name, icon and notes can be changed' }
+            ],
+            // Demo video and GitHub link: coming soon
+            learning: [
+                {
+                    icon: 'bi-signpost-split', title: 'Multi-screen apps',
+                    points: [
+                        'Learned how to build a multi-screen React Native app with navigation and shared data.'
+                    ]
+                },
+                {
+                    icon: 'bi-device-hdd', title: 'Saving data',
+                    points: [
+                        'Learned to save and load data with AsyncStorage, and to design a feature that actually needs saved data.'
+                    ]
+                },
+                {
+                    icon: 'bi-shield-check', title: 'Validation and edge cases',
+                    points: [
+                        'Learned to validate user input and handle edge cases, such as zero hours and totals over 168 hours.'
+                    ]
+                },
+                {
+                    icon: 'bi-diagram-3', title: 'Planning app logic',
+                    points: [
+                        'Learned to plan an app\'s logic carefully, because one change, like resetting weekly hours, can affect other screens.'
+                    ]
+                }
+            ]
+        }
     },
     {
         slug: 'uiux-2',
