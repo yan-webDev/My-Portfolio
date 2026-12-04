@@ -168,6 +168,12 @@
                 <text x="850" y="46" fill="#F1F5F9" font-size="15" font-weight="700" text-anchor="end">Web apps</text>
                 <text x="850" y="262" fill="#F1F5F9" font-size="15" font-weight="700" text-anchor="end">Mobile apps</text>
             </svg>
+            <ol class="sk-fork-m" aria-label="My roadmap">
+                <li style="--c: #06B6D4;"><b>Now</b><span>Learning web and mobile development</span></li>
+                <li style="--c: #38BDF8;"><b>Next</b><span>More projects, new languages</span></li>
+                <li style="--c: #818CF8;"><b>Goal</b><span>Become a developer</span></li>
+                <li class="fork" style="--c: #818CF8;"><b>Then, my choice</b><span>Web apps</span><span>Mobile apps</span></li>
+            </ol>
         </div>
     </div>
 </section>
@@ -200,6 +206,15 @@
     .jr-tag { font: 700 .68rem 'Inter', sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--c); }
     .jr-step h3 { font-size: 1.15rem; margin: .25rem 0 .45rem; color: var(--heading); }
     .jr-step p { font-size: .88rem; line-height: 1.6; margin: 0; }
+    .sk-fork-m { display: none; list-style: none; margin: 0 auto; padding: 0 0 0 1.8rem; max-width: 420px; position: relative; }
+    .sk-fork-m::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--primary), var(--accent-indigo)); opacity: .6; }
+    .sk-fork-m li { position: relative; padding-bottom: 1.6rem; }
+    .sk-fork-m li:last-child { padding-bottom: 0; }
+    .sk-fork-m li::before { content: ""; position: absolute; left: -1.8rem; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #0F172A; border: 3px solid var(--c); }
+    .sk-fork-m b { display: block; font: 700 .72rem 'Inter', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--c); margin-bottom: .2rem; }
+    .sk-fork-m span { display: block; color: var(--heading); }
+    .sk-fork-m .fork span { display: inline-block; margin: .3rem .5rem 0 0; padding: .25rem .8rem; border: 1px solid var(--border); border-radius: 999px; font-size: .9rem; }
+    @media (max-width: 640px) { .sk-fork { display: none; } .sk-fork-m { display: block; } }
     .sk-fork { width: 100%; max-width: 900px; height: auto; display: block; margin-inline: auto; }
     .sk-fork text { font-family: 'Inter', system-ui, sans-serif; }
     @media (max-width: 640px) { .sk-layer { grid-template-columns: 1fr; gap: .6rem; } }
